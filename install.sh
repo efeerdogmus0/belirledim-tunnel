@@ -27,7 +27,7 @@ from pathlib import Path
 p=Path(os.environ['XRAY_CONFIG'])
 server={'log':{'loglevel':'warning'},'inbounds':[{'tag':'tunnel','listen':'127.0.0.1','port':int(os.environ['PORT']),'protocol':'vless','settings':{'clients':[{'id':os.environ['UUID']}],'decryption':'none'},'streamSettings':{'network':'ws','security':'none','wsSettings':{'path':os.environ['TUNNEL_PATH']}}}],'outbounds':[{'protocol':'freedom','tag':'direct'}]}
 p.write_text(json.dumps(server,indent=2)+'\n')
-p.chmod(0o600)
+p.chmod(0o640)
 client={'log':{'loglevel':'warning'},'inbounds':[{'listen':'127.0.0.1','port':10808,'protocol':'socks','settings':{'auth':'noauth','udp':False}}],'outbounds':[{'protocol':'vless','settings':{'vnext':[{'address':os.environ['DOMAIN'],'port':443,'users':[{'id':os.environ['UUID'],'encryption':'none'}]}]},'streamSettings':{'network':'ws','security':'tls','tlsSettings':{'serverName':os.environ['DOMAIN']},'wsSettings':{'path':os.environ['TUNNEL_PATH'],'headers':{'Host':os.environ['DOMAIN']}}}}]}
 cp=Path(os.environ['STATE'])/'client.json'
 cp.write_text(json.dumps(client,indent=2)+'\n')
@@ -41,6 +41,7 @@ c.write_text(s.replace(needle,addition+needle,1))
 PY
 rollback() { cp -a "$STATE/Caddyfile.backup" "$CADDY"; systemctl reload caddy || true; systemctl stop xray || true; }
 trap rollback ERR
+chown root:xray "$XRAY_CONFIG"
 /usr/local/bin/xray run -test -config "$XRAY_CONFIG"
 caddy validate --config "$CADDY"
 systemctl enable --now xray
