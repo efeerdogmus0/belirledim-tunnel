@@ -9,13 +9,7 @@ curl -fsSL https://raw.githubusercontent.com/efeerdogmus0/belirledim-tunnel/main
 sudo bash /tmp/belirledim-tunnel-install.sh
 ```
 
-After `INSTALL_OK`, retrieve the client config with a second Run Command:
-
-```bash
-sudo cat /etc/belirledim-tunnel/client.json
-```
-
-The config is a secret. Keep it private. On Mac, install Xray from the official releases, then run `xray run -config client.json`. The SOCKS proxy listens at `127.0.0.1:10808`. Check with `curl --socks5-hostname 127.0.0.1:10808 https://www.instagram.com/`. A successful HTTPS response proves this path works on the current network.
+After `INSTALL_OK`, copy the JSON between `BEGIN_CLIENT_CONFIG` and `END_CLIENT_CONFIG` from the command output. The config is a secret. Keep it private. On Mac, install Xray from the official releases, then run `xray run -config client.json`. The SOCKS proxy listens at `127.0.0.1:10808`. Check with `curl --socks5-hostname 127.0.0.1:10808 https://www.instagram.com/`. A successful HTTPS response proves this path works on the current network.
 
 For SSH after the client connects:
 

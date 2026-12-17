@@ -50,5 +50,6 @@ systemctl is-active --quiet xray
 systemctl is-active --quiet caddy
 trap - ERR
 echo 'INSTALL_OK'
-echo "Client config: $STATE/client.json"
-echo 'To retrieve it: sudo cat /etc/belirledim-tunnel/client.json'
+echo 'BEGIN_CLIENT_CONFIG'
+cat "$STATE/client.json"
+echo 'END_CLIENT_CONFIG'
