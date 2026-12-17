@@ -9,12 +9,6 @@ curl -fsSL https://raw.githubusercontent.com/efeerdogmus0/belirledim-tunnel/main
 sudo bash /tmp/belirledim-tunnel-install.sh
 ```
 
-After `INSTALL_OK`, copy the JSON between `BEGIN_CLIENT_CONFIG` and `END_CLIENT_CONFIG` from the command output. The config is a secret. Keep it private. On Mac, install Xray from the official releases, then run `xray run -config client.json`. The SOCKS proxy listens at `127.0.0.1:10808`. Check with `curl --socks5-hostname 127.0.0.1:10808 https://www.instagram.com/`. A successful HTTPS response proves this path works on the current network.
+After `INSTALL_OK`, copy the JSON between `BEGIN_CLIENT_CONFIG` and `END_CLIENT_CONFIG` from the command output. The config is a secret. For MEB networks, the original WebSocket transport was blocked. Use `migrate-xhttp.sh` to migrate, then set client TLS ALPN to `http/1.1`. The MEB proxy presents its own certificate, so the client must pin the current certificate hash using `pinnedPeerCertSha256`. A pin can change when the network certificate rotates. Keep it private. On Mac, install Xray from the official releases, then run `xray run -config client.json`. The SOCKS proxy listens at `127.0.0.1:10808`. Check with `curl --socks5-hostname 127.0.0.1:10808 https://www.instagram.com/`. A successful HTTPS response proves this path works on the current network.
 
-For SSH after the client connects:
-
-```bash
-ssh -o 'ProxyCommand=nc -X 5 -x 127.0.0.1:10808 %h %p' -i ~/.ssh/belirledim-panel.pem ubuntu@172.31.12.215
-```
-
-If the network blocks the tunnel's WebSocket connection, SSH through it will also fail. This bootstrap does not guarantee access through MEB filtering.
+The XHTTP tunnel has been tested for HTTPS browsing from the MEB network. SSH through the SOCKS proxy timed out in testing, so further server management may still require AWS Systems Manager. Keep the client config private.
